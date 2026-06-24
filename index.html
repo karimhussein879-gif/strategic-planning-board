@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تقييم أعضاء لجنة التخطيط الاستراتيجي</title>
+    <!-- Fonts, Icons and Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --bg-main: #0b132b;
+            --card-bg: #1c2541;
+            --primary-gold: #f59e0b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #3a86ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 🎬 شاشة الفتح السينمائية المتقدمة ثلاثية الأبعاد 🎬 */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a2342 0%, #060913 70%, #02040a 100%);
+            background-size: 200% 200%;
+            animation: cosmicAmbient 8s ease infinite alternate;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px; /* يعطي عمق حقيقي لتأثير الـ 3D */
+            transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), visibility 1.2s;
+        }
+
+        @keyframes cosmicAmbient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* حاوية الشعارات ثلاثية الأبعاد */
+        .splash-logos {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 40px;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            animation: introZoom 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* حركة الزووم السينمائي مع خروج الشعارات من العمق */
+        @keyframes introZoom {
+            0% {
+                opacity: 0;
+                transform: translateZ(-800px) rotateX(20deg);
+                filter: blur(10px);
+            }
+            50% {
+                opacity: 0.5;
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateZ(0) rotateX(0deg);
+                filter: blur(0);
+            }
+        }
+
+        .splash-logos img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            /* تأثير الوميض والظل المحيط بالشعارات */
+            filter: drop-shadow(0 0 25px rgba(58, 134, 255, 0.35)) drop-shadow(0 0 50px rgba(245, 158, 11, 0.15));
+            transform-style: preserve-3d;
+            /* دوران سينمائي دائري ثلاثي الأبعاد حول محور Y */
+            animation: 3dCinemaRotate 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+        }
+
+        /* اللوجو الثاني يلف بعكس الاتجاه قليلاً ليعطي تباين مبهر */
+        .splash-logos img:nth-child(2) {
+            animation-delay: -3s;
+        }
+
+        @keyframes 3dCinemaRotate {
+            0% {
+                transform: rotateY(-25deg) rotateX(5deg) translateZ(10px);
+            }
+            100% {
+                transform: rotateY(25deg) rotateX(-5deg) translateZ(30px);
+            }
+        }
+
+        /* النص التحفيزي السينمائي */
+        .splash-text {
+            color: var(--text-light);
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            opacity: 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(245, 158, 11, 0.6);
+            /* حركة ظهور النص الاحترافية (تباعد الحروف والظهور التدريجي المشع) */
+            animation: cinematicTextReveal 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 1.2s; /* يظهر بعد خروج اللوجوهات */
+        }
+
+        @keyframes cinematicTextReveal {
+            0% {
+                opacity: 0;
+                letter-spacing: -10px;
+                filter: blur(15px);
+                transform: scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                letter-spacing: 3px;
+                filter: blur(0);
+                transform: scale(1);
+            }
+        }
+
+        /* خط إضاءة ليزر يمر أسفل الجملة لزيادة الفخامة */
+        .cinematic-bar {
+            width: 0px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), var(--accent-blue), transparent);
+            margin-top: 15px;
+            box-shadow: 0 0 15px var(--accent-blue);
+            animation: expandBar 2s ease-out forwards;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes expandBar {
+            0% { width: 0; opacity: 0; }
+            100% { width: 350px; opacity: 1; }
+        }
+
+        /* الواجهة الرئيسية */
+        #main-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease-in-out;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-layout { grid-template-columns: 1fr; }
+        }
+
+        .members-section h2, .leaderboard-section h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--accent-blue);
+            padding-right: 12px;
+            font-weight: 700;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .member-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .member-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .stars-container {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            justify-items: center;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .star {
+            font-size: 14px;
+            color: #2a3447;
+            transition: color 0.2s;
+        }
+
+        .star.active {
+            color: var(--primary-gold);
+            text-shadow: 0 0 6px rgba(245, 158, 11, 0.8);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-control {
+            background-color: #2a3447;
+            color: #fff;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-add:hover { background-color: #10b981; }
+        .btn-remove:hover { background-color: #ef4444; }
+
+        /* لوحة الصدارة */
+        .leaderboard-container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            background-color: #111a33;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border-right: 4px solid #334155;
+        }
+
+        .leaderboard-item.rank-1 { border-right-color: var(--primary-gold); }
+        .leaderboard-item.rank-2 { border-right-color: #cbd5e1; }
+        .leaderboard-item.rank-3 { border-right-color: #b45309; }
+
+        .rank-number { font-weight: 900; width: 30px; color: var(--text-muted); }
+        .rank-name { flex: 1; font-weight: 600; font-size: 14px; }
+        .rank-stars { color: var(--primary-gold); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+
+        .actions-container { display: flex; flex-direction: column; gap: 10px; }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-image { background-color: #ff4757; color: white; }
+        .btn-excel { background-color: #10b981; color: white; }
+
+        footer {
+            background-color: var(--bg-dark);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer .role { color: var(--text-muted); font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+        footer .name { font-size: 18px; font-weight: 800; color: var(--primary-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- 🎬 شاشة الفتح الفاخرة والجديدة 🎬 -->
+    <div id="splash-screen">
+        <div class="splash-logos">
+            <img src="madr-logo.png" alt="شعار الكيان">
+            <img src="strategy-logo.png" alt="شعار اللجنة">
+        </div>
+        <div class="splash-text">نخطط لليوم.. لنقود الغد</div>
+        <div class="cinematic-bar"></div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>منصة تقييم أعضاء لجنة التخطيط الاستراتيجي بكيان كوادر شباب مصر بمحافظة المنيا</h1>
+            <p>منظومة قياس وتحفيز الأداء الرقمية والمتقدمة</p>
+        </header>
+
+        <div class="dashboard-layout">
+            <section class="members-section">
+                <h2>أعضاء اللجنة</h2>
+                <div class="members-grid" id="members-grid-container"></div>
+            </section>
+
+            <section class="leaderboard-section">
+                <h2>إحصائية الترتيب</h2>
+                <div class="leaderboard-container">
+                    <div class="leaderboard-list" id="leaderboard-list-container"></div>
+                    
+                    <div class="actions-container">
+                        <button class="btn-action btn-image" onclick="exportToImage()">
+                            <i class="fa-solid fa-image"></i> تصدير ملخص التقييم كصورة بيانية (PNG)
+                        </button>
+                        <button class="btn-action btn-excel" onclick="exportToExcel()">
+                            <i class="fa-solid fa-file-excel"></i> تصدير كبيانات Excel
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="role">رئيس لجنة التخطيط الاستراتيجي</div>
+        <div class="name">م/ كريم حسين يونس عبد الباقي</div>
+    </footer>
+
+    <script>
+        const defaultMembers = [
+            { id: 1, name: "آلاء الله مصطفي كامل سيد", stars: 0 },
+            { id: 2, name: "آمال ياسر عباس شحاته", stars: 0 },
+            { id: 3, name: "آيات رمضان ابوفاخره محمد", stars: 0 },
+            { id: 4, name: "فاطمة حسين خليفة حسين", stars: 0 },
+            { id: 5, name: "هند مصطفى بكر محمد", stars: 0 },
+            { id: 6, name: "ياسمين ربيع جمعه عبدالغني", stars: 0 }
+        ];
+
+        let members = JSON.parse(localStorage.getItem('strategic_planning_20stars')) || defaultMembers;
+        const MAX_STARS = 20;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // زمن العرض الإجمالي للإنترو السينمائي (4.5 ثانية ممتعة جداً للعين)
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                const main = document.getElementById('main-content');
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+                main.style.visibility = 'visible';
+                main.style.opacity = '1';
+            }, 4500);
+
+            renderApp();
+        });
+
+        function renderApp() {
+            renderCards();
+            renderLeaderboard();
+            localStorage.setItem('strategic_planning_20stars', JSON.stringify(members));
+        }
+
+        function renderCards() {
+            const container = document.getElementById('members-grid-container');
+            container.innerHTML = '';
+            const alphabetOrder = [...members].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+            alphabetOrder.forEach(member => {
+                const card = document.createElement('div');
+                card.className = 'member-card';
+                
+                let starsHTML = '';
+                for (let i = 1; i <= MAX_STARS; i++) {
+                    starsHTML += `<i class="fa-solid fa-star star ${i <= member.stars ? 'active' : ''}"></i>`;
+                }
+
+                card.innerHTML = `
+                    <div class="member-name">${member.name}</div>
+                    <div class="stars-container">${starsHTML}</div>
+                    <div class="controls">
+                        <button class="btn-control btn-add" onclick="updateStars(${member.id}, 1)">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button class="btn-control btn-remove" onclick="updateStars(${member.id}, -1)">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-list-container');
+            container.innerHTML = '';
+            const sortedMembers = [...members].sort((a, b) => {
+                if (b.stars !== a.stars) return b.stars - a.stars;
+                return a.name.localeCompare(b.name, 'ar');
+            });
+
+            sortedMembers.forEach((member, index) => {
+                const rank = index + 1;
+                const item = document.createElement('div');
+                item.className = `leaderboard-item rank-${rank <= 3 ? rank : 'normal'}`;
+                const crownIcon = (rank === 1 && member.stars > 0) ? '👑 ' : '';
+
+                item.innerHTML = `
+                    <div class="rank-number">#${rank}</div>
+                    <div class="rank-name">${crownIcon}${member.name}</div>
+                    <div class="rank-stars">
+                        <span>${member.stars}</span>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function updateStars(id, amount) {
+            const member = members.find(m => m.id === id);
+            if (member) {
+                const initialStars = member.stars;
+                member.stars = Math.max(0, Math.min(MAX_STARS, member.stars + amount));
+                if (member.stars === MAX_STARS && initialStars < MAX_STARS) {
+                    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+                }
+                renderApp();
+            }
+        }
+
+        function exportToExcel() {
+            const sorted = [...members].sort((a, b) => b.stars - a.stars);
+            let csvContent = "\uFEFFالترتيب,اسم عضو اللجنة,إجمالي النجوم (من 20)\n";
+            sorted.forEach((m, index) => {
+                csvContent += `${index + 1},${m.name},${m.stars}\n`;
+            });
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "احصائيات_لجنة_التخطيط_الاستراتيجي.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportToImage() {
+            const currentMembers = JSON.parse(localStorage.getItem('strategic_planning_20stars')) || members;
+            const sorted = [...currentMembers].sort((a, b) => b.stars - a.stars);
+            
+            const canvasWrapper = document.createElement('div');
+            canvasWrapper.style.position = 'fixed';
+            canvasWrapper.style.top = '-9999px';
+            canvasWrapper.style.left = '-9999px';
+            document.body.appendChild(canvasWrapper);
+
+            const reportElement = document.createElement('div');
+            reportElement.style.width = '650px'; 
+            reportElement.style.padding = '35px';
+            reportElement.style.color = '#ffffff';
+            reportElement.style.fontFamily = "'Cairo', sans-serif";
+            reportElement.style.direction = 'rtl';
+            reportElement.style.background = 'linear-gradient(135deg, #0b132b 0%, #1c2541 100%)';
+            reportElement.style.borderRadius = '16px';
+            
+            let rowsHtml = '';
+            sorted.forEach((m, index) => {
+                const currentStars = Number(m.stars);
+                const percentage = Math.round((currentStars / 20) * 100);
+                const displayRank = index + 1;
+                
+                rowsHtml += `
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                        <td style="padding: 15px 10px; text-align: center; font-weight: 900; color: #3a86ff; font-size: 16px;">#${displayRank}</td>
+                        <td style="padding: 15px 10px; text-align: right; font-weight: 700; color: #f8fafc; font-size: 14px;">${m.name}</td>
+                        <td style="padding: 15px 10px; text-align: center; font-weight: bold; color: #f59e0b; font-size: 15px;">${currentStars} / 20</td>
+                        <td style="padding: 15px 10px; text-align: center; font-weight: 800; color: #10b981; font-size: 15px;">${percentage}%</td>
+                    </tr>
+                `;
+            });
+
+            reportElement.innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px;">
+                    <h2 style="font-size: 20px; color: #f59e0b; margin-bottom: 5px; font-weight: 900;">كيان كوادر شباب مصر بمحافظة المنيا</h2>
+                    <h3 style="font-size: 15px; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">لجنة التخطيط الاستراتيجي</h3>
+                    <h1 style="font-size: 16px; color: #ffffff; background: #3a86ff; padding: 10px 25px; border-radius: 8px; font-weight: 800; display: inline-block;">ملخص لوحة التقييم النهائي للأعضاء</h1>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <thead>
+                        <tr style="background-color: rgba(255, 255, 255, 0.05); border-bottom: 2px solid #3a86ff;">
+                            <th style="padding: 12px 5px; font-size: 13px; font-weight: 900; color: #94a3b8; text-align: center; width: 15%;">الترتيب</th>
+                            <th style="padding: 12px 5px; font-size: 13px; font-weight: 900; color: #94a3b8; text-align: right; width: 45%;">اسم عضو اللجنة</th>
+                            <th style="padding: 12px 5px; font-size: 13px; font-weight: 900; color: #94a3b8; text-align: center; width: 20%;">عدد النجوم</th>
+                            <th style="padding: 12px 5px; font-size: 13px; font-weight: 900; color: #94a3b8; text-align: center; width: 20%;">نسبة الإنجاز</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+                <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px;">
+                    <div style="font-size: 11px; color: #94a3b8;"><strong>تاريخ البيان:</strong> ${new Date().toLocaleDateString('ar-EG')}</div>
+                    <div style="text-align: center;">
+                        <span style="font-size: 11px; color: #94a3b8; display: block; margin-bottom: 3px;">اعتماد رئيس اللجنة</span>
+                        <span style="font-size: 14px; font-weight: 800; color: #f59e0b; display: block;">م/ كريم حسين يونس عبد الباقي</span>
+                    </div>
+                </div>
+            `;
+
+            canvasWrapper.appendChild(reportElement);
+
+            html2canvas(reportElement, {
+                scale: 2, 
+                backgroundColor: null,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'ملخص_تقييم_لجنة_التخطيط_الاستراتيجي.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                document.body.removeChild(canvasWrapper);
+            });
+        }
+    </script>
+</body>
+</html>
